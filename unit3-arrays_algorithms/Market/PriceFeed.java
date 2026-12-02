@@ -16,7 +16,7 @@ import java.util.Scanner;
  */
 public class PriceFeed
 {
-    private static final String API_KEY = "dc6qgi1r01qiu768a550dc6qgi1r01qiu768a55g";
+    private static final String API_KEY = System.getenv("API_KEY");
     private static final int POLL_MS = 2000;   // one request every 2 seconds (free limit: 60 per minute per key)
 
     private String symbol;
@@ -27,13 +27,14 @@ public class PriceFeed
     {
         this.symbol = symbol.toUpperCase();
         first = true;
+        //System.out.println("Key: " + API_KEY);
     }
 
   
 
     // Finnhub response: {"c":189.84,"d":1.2,"dp":0.63,...}
     // c (current price) is always the first value, so read only up to the first comma
-    public String fetchPrice() throws Exception
+    public double fetchPrice() throws Exception
     {
         String url = "https://finnhub.io/api/v1/quote?symbol=" + symbol + "&token=" + API_KEY;
         String data = readUrl(url);
@@ -46,7 +47,7 @@ public class PriceFeed
         {
             throw new Exception("No price for \"" + symbol + "\". Check the symbol.");
         }
-        return data;
+        return price;
     }
 
     private String readUrl(String address) throws Exception
@@ -69,10 +70,8 @@ public class PriceFeed
         PriceFeed priceFeed = new PriceFeed("AAPL");
         try {
             System.out.println(priceFeed.fetchPrice());
-        } catch(Exception e){
+        }catch(Exception e){
             System.out.println(e.getMessage());
         }
-        
     }
-
 }
