@@ -20,7 +20,7 @@ public class SocialMedia {
     public ArrayList<String> postsWithHashtag(String hashtag){
         ArrayList<String> result=new ArrayList<String>();
         for(String post:posts){
-            if(post.contains(hashtag)){
+            if(post.toLowerCase().indexOf(hashtag.toLowerCase())>=0){
                 result.add(post);
             }
         }
